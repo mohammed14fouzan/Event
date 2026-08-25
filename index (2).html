@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eventrix — Discover. Experience. Remember.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="#home" class="logo">Event<span>rix</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#events" class="nav-link">Explore Events</a>
+      <a href="#categories" class="nav-link">Categories</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#" class="nav-link">Login</a>
+      <a href="#" class="btn btn-primary btn-sm" id="createEventNavBtn">Create Event</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <p class="eyebrow">10,000+ live experiences, one platform</p>
+      <h1>Your next unforgettable experience <span class="highlight">starts here.</span></h1>
+      <p class="hero-subtitle">Discover concerts, workshops, festivals, conferences and amazing experiences happening around you.</p>
+      <div class="hero-actions">
+        <a href="#events" class="btn btn-primary">Explore Events</a>
+        <a href="#" class="btn btn-outline" id="createEventHeroBtn">Create an Event</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="ticket-stub">
+        <div class="ticket-top">
+          <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=500&auto=format&fit=crop&q=60" alt="Crowd at a live concert" />
+        </div>
+        <div class="ticket-perf"></div>
+        <div class="ticket-bottom">
+          <div class="ticket-row">
+            <span class="ticket-label">EVENT</span>
+            <span class="ticket-value">Tech Future Summit</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-label">DATE</span>
+            <span class="ticket-value">14 MAR 2026</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-label">ADMIT</span>
+            <span class="ticket-value">GENERAL</span>
+          </div>
+          <div class="ticket-barcode"></div>
+        </div>
+      </div>
+
+      <div class="stat-float stat-1">
+        <span class="stat-num">10K+</span>
+        <span class="stat-label">Events</span>
+      </div>
+      <div class="stat-float stat-2">
+        <span class="stat-num">500K+</span>
+        <span class="stat-label">Attendees</span>
+      </div>
+      <div class="stat-float stat-3">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Cities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEARCH BAR ============ -->
+<section class="search-section">
+  <div class="container">
+    <div class="search-bar" id="searchBar">
+      <div class="search-field">
+        <label for="searchEvent">Search event</label>
+        <input type="text" id="searchEvent" placeholder="Try 'Music Festival'" />
+      </div>
+      <div class="search-field">
+        <label for="searchLocation">Location</label>
+        <input type="text" id="searchLocation" placeholder="City" />
+      </div>
+      <div class="search-field">
+        <label for="searchDate">Date</label>
+        <input type="date" id="searchDate" />
+      </div>
+      <button class="btn btn-primary search-btn" id="searchBtn">Search</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Browse by interest</p>
+      <h2>Popular Categories</h2>
+    </div>
+    <div class="category-grid" id="categoryGrid">
+      <button class="category-card" data-category="all">
+        <span class="category-icon">✨</span>
+        <span>All Events</span>
+      </button>
+      <button class="category-card" data-category="Music">
+        <span class="category-icon">🎵</span>
+        <span>Music</span>
+      </button>
+      <button class="category-card" data-category="Technology">
+        <span class="category-icon">💻</span>
+        <span>Technology</span>
+      </button>
+      <button class="category-card" data-category="Business">
+        <span class="category-icon">💼</span>
+        <span>Business</span>
+      </button>
+      <button class="category-card" data-category="Sports">
+        <span class="category-icon">🏆</span>
+        <span>Sports</span>
+      </button>
+      <button class="category-card" data-category="Workshops">
+        <span class="category-icon">🛠️</span>
+        <span>Workshops</span>
+      </button>
+      <button class="category-card" data-category="Comedy">
+        <span class="category-icon">🎤</span>
+        <span>Comedy</span>
+      </button>
+      <button class="category-card" data-category="Art & Culture">
+        <span class="category-icon">🎨</span>
+        <span>Art &amp; Culture</span>
+      </button>
+      <button class="category-card" data-category="Food">
+        <span class="category-icon">🍽️</span>
+        <span>Food</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRENDING EVENTS ============ -->
+<section class="events" id="events">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Handpicked for you</p>
+      <h2>Trending Events</h2>
+    </div>
+    <div class="event-grid" id="eventGrid">
+      <!-- Event cards injected by script.js -->
+    </div>
+    <p class="no-results" id="noResults" hidden>No events match your search. Try a different keyword or category.</p>
+  </div>
+</section>
+
+<!-- ============ FEATURED EVENT ============ -->
+<section class="featured">
+  <div class="container featured-inner">
+    <div class="featured-image">
+      <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=60" alt="Tech Future Summit stage" />
+    </div>
+    <div class="featured-content">
+      <p class="eyebrow eyebrow-light">Featured Event</p>
+      <h2>TECH FUTURE SUMMIT 2026</h2>
+      <div class="featured-meta">
+        <span>📅 14 – 16 March 2026</span>
+        <span>📍 Chennai Trade Centre</span>
+      </div>
+      <p class="featured-desc">
+        Three days of keynotes, hands-on labs and networking with the builders shaping AI, robotics
+        and the next generation of the web. Meet 200+ speakers and 8,000 fellow innovators under one roof.
+      </p>
+      <div class="featured-footer">
+        <span class="featured-price">₹1,499 onward</span>
+        <button class="btn btn-primary" id="getTicketsBtn">Get Tickets</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE EVENTRIX ============ -->
+<section class="why-us" id="about">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Why Eventrix</p>
+      <h2>Built for people who love showing up</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🔎</span>
+        <h3>Discover Amazing Events</h3>
+        <p>A curated feed of concerts, conferences and meetups picked for your interests and city.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <h3>Easy Booking</h3>
+        <p>Reserve your spot in a few taps — no lengthy forms, no confusing checkout.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🛡️</span>
+        <h3>Trusted Organizers</h3>
+        <p>Every host on Eventrix is verified, so you always know what you're walking into.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎯</span>
+        <h3>Personalized Recommendations</h3>
+        <p>The more you explore, the smarter your feed gets at surfacing events you'll love.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">The process</p>
+      <h2>How It Works</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <h3>Discover</h3>
+        <p>Find events that interest you.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <h3>Book</h3>
+        <p>Choose your event and reserve your ticket.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">03</span>
+        <h3>Experience</h3>
+        <p>Attend the event and create memories.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORGANIZER CTA ============ -->
+<section class="organizer-cta">
+  <div class="container organizer-cta-inner">
+    <h2>Have an event? Bring it to life.</h2>
+    <p>Create and promote your event with Eventrix.</p>
+    <button class="btn btn-light" id="createEventCtaBtn">Create Your Event</button>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Loved by attendees</p>
+      <h2>What people are saying</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Found a design workshop three streets from my office through Eventrix. Booking took under a minute."</p>
+        <div class="testimonial-author">
+          <div class="avatar">RM</div>
+          <div>
+            <strong>Riya Menon</strong>
+            <span>Product Designer</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"The Tech Future Summit was better organized than events triple its price. Eventrix's reminders saved me."</p>
+        <div class="testimonial-author">
+          <div class="avatar">AK</div>
+          <div>
+            <strong>Arjun Kumar</strong>
+            <span>Software Engineer</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★☆</div>
+        <p>"As a first-time organizer, listing my comedy night here brought in a full house. Simple and effective."</p>
+        <div class="testimonial-author">
+          <div class="avatar">SP</div>
+          <div>
+            <strong>Sneha Pillai</strong>
+            <span>Event Organizer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="newsletter">
+  <div class="container newsletter-inner">
+    <h2>Never miss an experience.</h2>
+    <p>Get the best events in your city, straight to your inbox.</p>
+    <form class="newsletter-form" id="newsletterForm">
+      <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+    <p class="newsletter-message" id="newsletterMessage" hidden></p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#home" class="logo footer-logo">Event<span>rix</span></a>
+      <p>Discover. Experience. Remember.</p>
+      <div class="socials">
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="Instagram">◎</a>
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Discover</h4>
+      <a href="#events">Explore Events</a>
+      <a href="#categories">Categories</a>
+      <a href="#events">Trending Events</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Organizers</h4>
+      <a href="#" id="footerCreateEvent">Create Event</a>
+      <a href="#">Organizer Guide</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Careers</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Eventrix. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ============ EVENT DETAILS MODAL ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="eventModal">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <img id="modalImage" src="" alt="" class="modal-image" />
+    <div class="modal-body">
+      <span class="modal-category" id="modalCategory"></span>
+      <h3 id="modalName"></h3>
+      <div class="modal-meta">
+        <span id="modalDate"></span>
+        <span id="modalLocation"></span>
+      </div>
+      <p id="modalDesc"></p>
+      <div class="modal-footer">
+        <span class="modal-price" id="modalPrice"></span>
+        <button class="btn btn-primary" id="modalTicketBtn">Get Tickets</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
